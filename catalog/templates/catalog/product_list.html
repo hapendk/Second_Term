@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Наш ассортимент</h2>
+    <div class="products-grid">
+        {% for item in products %}
+            <div class="product-card">
+                <h3>{{ item.name }}</h3>
+                <p class="price">{{ item.price }} ₽</p>
+                {% if item.in_stock %}
+                    <p class="stock-yes">В наличии</p>
+                {% else %}
+                    <p class="stock-no">Нет в наличии</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
